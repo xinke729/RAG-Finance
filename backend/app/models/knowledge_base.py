@@ -17,6 +17,8 @@ class KnowledgeBase(Base):
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
     name: Mapped[str] = mapped_column(String(128), nullable=False)
     description: Mapped[str] = mapped_column(Text, default="")
+    # 场景/租户：C=对外客户客服；B=内部员工/合规
+    tenant: Mapped[str] = mapped_column(String(8), default="C")
     ragflow_dataset_id: Mapped[str] = mapped_column(String(64), default="")
     ragflow_chat_id: Mapped[str] = mapped_column(String(64), default="")
     created_at: Mapped[datetime] = mapped_column(

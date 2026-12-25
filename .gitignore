@@ -1,6 +1,10 @@
 backend/.venv/
+backend/qinghe/.venv/
 .venv/
+**/.venv/
 backend/*.db
+*.sqlite
+*.sqlite3
 backend/data/
 data/
 backend/__pycache__/

@@ -175,6 +175,7 @@
   <div class="composer-wrap">
     <span class="kb-chip" onclick="openDrawer('kb')">📚 知识库：<b id="kbChipName">未选择</b> · 点击切换</span>
     <div class="composer">
+      <button onclick="pasteInto('question')" title="从系统剪贴板粘贴" style="width:38px;height:38px;border-radius:50%;background:#F4ECE6;color:#8a6a55;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;align-self:center">📋</button>
       <textarea id="question" placeholder="问点银行相关的，比如：定期存款一年利率多少？" rows="1"></textarea>
       <button class="send" onclick="sendMessage()">➤</button>
     </div>
@@ -312,6 +313,7 @@ async function loadDocs(){
     box.innerHTML=list.map(d=>`<div class="list-item">
       <span class="grow" onclick='showChunks("${d.id}")' title="点击查看分块">${esc(d.filename)}</span>
       <span class="tag ${d.status}">${d.status}</span>
+      <button class="delbtn" style="color:#2f80ed" onclick='event.stopPropagation();window.open("/chunk-viewer.html?doc_id=${d.id}","_blank")'>透视</button>
       <button class="delbtn" onclick='delDoc("${d.id}")'>删</button></div>`).join("");
   }catch(e){ console.error(e); }
 }
@@ -357,7 +359,8 @@ function appendMsg(role, content, refs, typing){
   const greet=chat.querySelector(".greeting"); if(greet) chat.innerHTML="";
   const row=document.createElement("div"); row.className="row-msg "+role;
   if(role==="assistant"){
-    row.innerHTML=avaHtml()+'<div class="bubble">'+(typing?'<span class="typing"><i></i><i></i><i></i></span>':esc(content))+ (refs&&refs.length?renderRefs(refs):"")+'</div>';
+    row.innerHTML=avaHtml()+'<div class="bubble">'+(typing?'<span class="typing"><i></i><i></i><i></i></span>':esc(content))+ (refs&&refs.length?renderRefs(refs):"")+'</div>'+
+      '<button class="copy-answer" onclick="copyAnswer(this)" title="复制这条回答" style="align-self:flex-start;margin-top:6px;font-size:11px;color:#A2948A;background:#fff;border:1px solid #F1E6DC;border-radius:8px;padding:3px 8px;flex-shrink:0">复制</button>';
   }else{
     row.innerHTML='<div class="bubble">'+esc(content)+'</div>';
   }
@@ -431,6 +434,25 @@ async function runDebug(){
 
 /* 输入框自适应高度 */
 function autoGrow(el){ el.style.height="24px"; el.style.height=Math.min(el.scrollHeight,110)+"px"; }
+async function pasteInto(id){
+  const el=document.getElementById(id); if(!el) return;
+  try{
+    const t=await navigator.clipboard.readText();
+    const s=el.selectionStart==null?el.value.length:el.selectionStart;
+    const e=el.selectionEnd==null?el.value.length:el.selectionEnd;
+    el.value=el.value.slice(0,s)+t+el.value.slice(e);
+    el.focus(); el.selectionStart=el.selectionEnd=s+t.length;
+    if(id==="question") autoGrow(el);
+  }catch(err){
+    alert("浏览器拦截了剪贴板读取。请改用 Ctrl/Cmd+V，或用 Chrome 打开 localhost，或右键粘贴。");
+  }
+}
+function copyAnswer(btn){
+  const row=btn.closest(".row-msg"); const b=row&&row.querySelector(".bubble"); if(!b) return;
+  navigator.clipboard.writeText(b.innerText)
+    .then(()=>{ btn.textContent="已复制"; setTimeout(()=>btn.textContent="复制",1200); })
+    .catch(()=>alert("复制被浏览器拦截，请手动选中文本复制。"));
+}
 document.addEventListener("input",e=>{ if(e.target.id==="question") autoGrow(e.target); });
 document.addEventListener("keydown",e=>{ if(e.target.id==="question" && e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); } });
 

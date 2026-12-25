@@ -20,6 +20,9 @@ class Document(Base):
     file_type: Mapped[str] = mapped_column(String(16), default="")
     file_path: Mapped[str] = mapped_column(String(512), default="")
     size: Mapped[int] = mapped_column(Integer, default=0)
+    # 元数据：文档类型（章程/利率/制度/FAQ…）与生效日期（YYYY-MM-DD，用于时效过滤）
+    doc_type: Mapped[str] = mapped_column(String(32), default="")
+    effective_date: Mapped[str] = mapped_column(String(16), default="")
     status: Mapped[str] = mapped_column(String(16), default="pending")
     error: Mapped[str] = mapped_column(Text, default="")
     chunk_count: Mapped[int] = mapped_column(Integer, default=0)

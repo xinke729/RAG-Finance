@@ -86,6 +86,11 @@ def _history(db: Session, session_id: str) -> list[dict]:
 
 
 def _resolve_kb(db: Session, kb_id: str | None) -> KnowledgeBase:
+    if settings.engine_mode == "core":
+        raise HTTPException(
+            status_code=501,
+            detail="核心轨（自研 LangChain/LangGraph）引擎开发中，请将 ENGINE_MODE 设为 reference",
+        )
     if kb_id:
         kb = db.get(KnowledgeBase, kb_id)
     else:

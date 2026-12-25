@@ -11,6 +11,8 @@ class DocumentOut(BaseModel):
     filename: str
     file_type: str
     size: int
+    doc_type: str = ""
+    effective_date: str = ""
     status: str
     error: str
     chunk_count: int

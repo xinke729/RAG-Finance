@@ -1,0 +1,1 @@
+{"concurrency": 10, "seconds": 1800, "requests": 17969, "errors": 0, "rps": 9.98, "first_p95": 43.39, "ms": [24.22, 47.81, 74.33], "rss_MB": 180.57}

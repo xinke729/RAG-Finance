@@ -1,0 +1,1 @@
+"""解析与父子分块（蓝图阶段 03）：PaddleOCR-VL 版面分析、Markdown 清洗、Parent-Child 分块。"""

@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金融银行企业级 RAG 系统 · 从 1→99 全景交互蓝图</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 16px 38px rgba(79, 70, 229, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(79, 70, 229, 0.09), transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(6, 182, 212, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.06), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 40px 38px;
+      background: linear-gradient(125deg, #1e1b4b 0%, #312e81 42%, #0e7490 100%);
+      color: #fff;
+      box-shadow: 0 22px 48px rgba(30, 27, 75, 0.22);
+      margin-bottom: 32px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 900;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 820px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 24px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+    .kpi-label { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+    .kpi-value { font-size: 21px; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 12px; color: #bae6fd; margin-top: 2px; }
+
+    /* Section Heading */
+    .section {
+      margin-top: 40px;
+      scroll-margin-top: 82px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .bg-indigo { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .bg-cyan { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+    .bg-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .bg-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .bg-rose { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .bg-violet { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .section-desc { font-size: 13.5px; color: var(--text-muted); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet); }
+
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.8px; color: var(--text-muted); }
+    .bullet-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .bullet-list li {
+      font-size: 13.5px;
+      color: #334155;
+      padding-left: 18px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      font-weight: 900;
+      color: var(--indigo);
+    }
+
+    /* Priority Strip */
+    .priority-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .prio-card {
+      border-radius: 18px;
+      padding: 20px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .prio-1 { background: linear-gradient(135deg, #4338ca, #6366f1); }
+    .prio-2 { background: linear-gradient(135deg, #0e7490, #06b6d4); }
+    .prio-3 { background: linear-gradient(135deg, #047857, #10b981); }
+    .prio-rank {
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.9;
+      background: rgba(255,255,255,0.18);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .prio-card h3 { font-size: 18px; margin-bottom: 6px; }
+    .prio-card p { font-size: 13.5px; opacity: 0.92; }
+
+    /* Interactive RAG Simulator */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .sim-btn {
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .sim-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+    .sim-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.14);
+    }
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+    .pipeline-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pipe-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.45;
+      transition: all 0.25s ease;
+    }
+    .pipe-step.active {
+      opacity: 1;
+      border-color: #6366f1;
+      background: linear-gradient(90deg, #eef2ff, #ffffff);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.10);
+    }
+    .pipe-step.warn.active {
+      border-color: #f59e0b;
+      background: linear-gradient(90deg, #fffbeb, #ffffff);
+    }
+    .pipe-step.success.active {
+      border-color: #10b981;
+      background: linear-gradient(90deg, #ecfdf5, #ffffff);
+    }
+    .pipe-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .pipe-title { font-weight: 800; font-size: 13.8px; }
+    .pipe-sub { font-size: 12px; color: var(--text-muted); }
+
+    .xray-panel {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .xray-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 10px;
+    }
+    .xray-title { font-weight: 800; font-size: 14.5px; color: #38bdf8; }
+    .xray-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .xray-block {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.8px;
+    }
+    .xray-block-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .score-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .score-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .xray-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+
+    /* Roadmap Filter & Grid */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 16px;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--indigo);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stage-card[data-tier="mid"] { border-top-color: #0891b2; }
+    .stage-card[data-tier="pro"] { border-top-color: #059669; }
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stage-range {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .stage-card h4 { font-size: 16px; font-weight: 800; }
+    .stage-meta { font-size: 12.8px; color: var(--text-muted); }
+    .stage-check {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.3px;
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    /* Algorithm Deep Dive Cards */
+    .formula-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.2px;
+      color: #1e293b;
+      border-left: 3px solid var(--indigo);
+    }
+
+    /* Directory & Route Explorer */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .explorer-layout { grid-template-columns: 1fr; }
+    }
+    .tree-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .tree-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.18s;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+    }
+    .tree-item:hover { background: #f8fafc; border-color: var(--border); }
+    .tree-item.active {
+      background: var(--indigo-soft);
+      border-color: #818cf8;
+      color: var(--indigo);
+      font-weight: 700;
+    }
+    .tree-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; }
+    .tree-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tree-pill.new { background: #dcfce7; color: #166534; }
+    .tree-pill.ref { background: #fef3c7; color: #92400e; }
+
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .route-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12.8px;
+    }
+    .route-table th, .route-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .route-table th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .method {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .m-get { background: #dbeafe; color: #1d4ed8; }
+    .m-post { background: #dcfce7; color: #15803d; }
+    .m-del { background: #ffe4e6; color: #be123c; }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      font-size: 13.5px;
+    }
+    .compare-table th {
+      background: linear-gradient(90deg, #312e81, #0e7490);
+      color: #fff;
+      padding: 13px 16px;
+      text-align: left;
+    }
+    .compare-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .compare-table tr:nth-child(even) td { background: #f8fafc; }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <div class="brand">
+        <span class="brand-badge">RAG</span>
+        <span>金融银行企业级 RAG · 从 1→99 全景蓝图</span>
+      </div>
+      <div class="nav-links">
+        <a href="#goals">总目标</a>
+        <a href="#scenarios">B/C 端场景</a>
+        <a href="#simulator">检索透视台模拟</a>
+        <a href="#roadmap">1→99 路线图</a>
+        <a href="#algorithms">算法原理深剖</a>
+        <a href="#explorer">中文目录与路由</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-pill">🏦 bank-rag-app 独立产品蓝图 · AI 应用开发工程师进阶总纲</div>
+      <h1>从 0→1 跑通 Demo，迈向 1→99 企业级金融 RAG 引擎</h1>
+      <p>
+        以 <strong>RAGFlow</strong> 作为对照标准机，在 <strong>bank-rag-app</strong> 中亲手用
+        <strong>Python + LangChain（进阶 LangGraph）</strong> 拼装可观测、可调优的企业级知识问答底座：
+        打通 <strong>PaddleOCR-VL、父子分块、BM25 + BGE-M3 混合检索、85 分意图分流、HyDE 口语改写、BGE-Reranker 精排、RAGAS 90%+ 评估闭环</strong>，
+        并兼顾 <strong>Mac 16GB 本地零云算力成本实操</strong> 与 <strong>百万级企业架构认知</strong>。
+      </p>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-label">企业级评估准星</div>
+          <div class="kpi-value">≥ 90% 准确率</div>
+          <div class="kpi-sub">RAGAS 四维量化 + 金融零幻觉拒答</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">算力与模型策略</div>
+          <div class="kpi-value">Mac 16GB + DeepSeek</div>
+          <div class="kpi-sub">BGE-M3/Reranker 本地按需轻量跑</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">场景赋能形态</div>
+          <div class="kpi-value">B 端 + C 端分离</div>
+          <div class="kpi-sub">预留 Tool Calling 与跨行业换肤口子</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">演示王牌亮点</div>
+          <div class="kpi-value">RAG 检索透视台</div>
+          <div class="kpi-sub">分流/改写/召回/重排/页码全程透明</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Priority & Dual-Track -->
+    <section id="goals" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-indigo">01</span> 三大核心定位与双轨引擎策略</div>
+        <div class="section-desc">里程碑阶段推进 · 先打透底层原理，再成就硬核展示与就业作品集</div>
+      </div>
+
+      <div class="priority-row" style="margin-bottom: 18px;">
+        <div class="prio-card prio-1">
+          <span class="prio-rank">第一优先级 · 内功</span>
+          <h3>吃透底层原理与算法</h3>
+          <p>不止步于“调通接口”，把混合检索公式、85 分分流盲区、HyDE、父子分块、Rerank 精排、LangGraph 状态机与 RAGAS 评测彻底吃透。</p>
+        </div>
+        <div class="prio-card prio-2">
+          <span class="prio-rank">第二优先级 · 门面</span>
+          <h3>惊艳的企业级 Demo 展示</h3>
+          <p>手机端（C/B 端分离体验）+ PC 后台 + 实时「RAG 检索透视台」，让面试官和观众一眼看出你不是套壳聊天，而是真懂 RAG 工程。</p>
+        </div>
+        <div class="prio-card prio-3">
+          <span class="prio-rank">第三优先级 · 复用</span>
+          <h3>通用底座与就业作品集</h3>
+          <p>底层多租户解耦 + Tool Calling 扩展口子，银行客服做好后可一键换知识库迁移到企业日志/周报、内部制度或垂直行业问答。</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-amber">参考轨 · 标准对照机</span>
+          <h3>RAGFlow（ragflow/ 根目录）</h3>
+          <p>官方开源全自动精装引擎，不改其主干代码，仅作源码研读教材与效果参照机。</p>
+          <ul class="bullet-list">
+            <li>用于前期快速演示与 DeepDoc / 切块 / 检索源码对照</li>
+            <li>通过 <code>services/ragflow_client.py</code> 解耦调用</li>
+            <li>演示时与核心轨按需二选一启动，避免占满 Mac 16GB 内存</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-indigo">核心轨 · 乐高拼装引擎</span>
+          <h3>LangChain → LangGraph（bank-rag-app/）</h3>
+          <p>在自己的独立产品仓库中逐模块拼装可观测、可调参的 RAG 核心流水线。</p>
+          <ul class="bullet-list">
+            <li><strong>1→60 阶段</strong>：纯 LangChain（串行管道 + <code>RunnableBranch</code> 85 分二分类路由）</li>
+            <li><strong>60→99 阶段</strong>：平滑套一层 LangGraph，解锁模糊反问循环、CRAG 自检重试与并行工具调用</li>
+            <li>主线不做重型 LLM 微调（基座迭代太快），专注高 ROI 的检索/编排/评估工程</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: B/C Scenarios & Real Corpus -->
+    <section id="scenarios" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-cyan">02</span> B/C 端分离场景、真实公开语料与跨行业扩展</div>
+        <div class="section-desc">内外双赋能 · 浓缩体量但覆盖企业级全部“刁钻难点”</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-cyan">C 端 · 对外客户客服</span>
+          <h3>手机端大白话智能咨询</h3>
+          <p>面向银行持卡人、贷款客户，问法口语化、意图常模糊。</p>
+          <ul class="bullet-list">
+            <li>典型问法：“晚两天还钱会不会变黑户？”“房贷提前还亏不亏？”</li>
+            <li>核心武器：85 分意图分流 + HyDE 口语改写 + 多轮主动反问澄清</li>
+            <li>红线要求：严禁编造利率与政策，不确定立即合规拒答并提示转人工</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-violet">B 端 · 内部员工与风控合规</span>
+          <h3>PC + 手机端制度精准查证</h3>
+          <p>面向柜员、客户经理、审批与合规人员，强依赖复杂 PDF 与新旧政策比对。</p>
+          <ul class="bullet-list">
+            <li>典型问法：“2026 版普惠信用贷抵押率上限及免审条件在第几条？”</li>
+            <li>核心武器：PaddleOCR-VL 复杂表格还原 + 父子分块 + 精确页码条款高亮</li>
+            <li>隔离要求：按角色权限隔离内部风控手册，与 C 端公开库物理/标签隔离</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">跨行业复用 & Tool Calling 口子</span>
+          <h3>一套底座赋能百业</h3>
+          <p>通过 <code>tenant_profile.yaml</code> + 插件化 <code>tools/</code> 窗口实现跨行业迁移。</p>
+          <ul class="bullet-list">
+            <li>银行工具口子：房贷等额本息月供计算器、模拟账单查询</li>
+            <li>企业办公迁移：挂载 SQL/日志工具 → 变身企业日志分析与周报助手</li>
+            <li>垂直行业迁移：更换语料库与 Prompt → 变身宠物/医疗/法务问答 APP</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <span class="tag tag-rose">真实公开银行语料爬取与测试包清单（建议精选 15–30 份，20–50MB，不撑爆 Mac 内存）</span>
+        <div class="grid-3" style="margin-top: 10px;">
+          <div>
+            <strong>1. 信用卡章程与收费价目表 PDF</strong>
+            <p>抓取公开官网《信用卡领用合约》《服务收费标准》，专门考验<strong>跨页合并单元格、嵌套费率表解析</strong>。</p>
+          </div>
+          <div>
+            <strong>2. 房贷/消费贷说明书 & 利率扫描图</strong>
+            <p>抓取公开《LPR 重定价指引》及一张转成图片/盖章扫描件的挂牌利率表，专门考验<strong>PaddleOCR-VL 识图 + 父子分块</strong>。</p>
+          </div>
+          <div>
+            <strong>3. 刻意构造的“新旧版本冲突包”</strong>
+            <p>同时放入“2024 旧政策”和“2026 新政策”两份文档，专门考验<strong>元数据 <code>effective_date</code> 时效优先过滤</strong>与防幻觉。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Simulator -->
+    <section id="simulator" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-rose">03</span> 交互演示：RAG 全链路与「检索透视台」模拟</div>
+        <div class="section-desc">点击下方不同测试问题，实时观察 85 分分流、HyDE 改写、多路召回、Rerank 重排与零幻觉护栏如何协同工作</div>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-controls">
+          <button class="sim-btn active" onclick="runSim('colloquial', this)">
+            💬 场景 1 · C 端大白话提问（触发 HyDE + 混合检索）
+            <small>“我晚两天还钱会不会变黑户啊？”</small>
+          </button>
+          <button class="sim-btn" onclick="runSim('chitchat', this)">
+            ☀️ 场景 2 · 通用闲聊（< 85 分短路直答）
+            <small>“你好呀，帮我写一段周末踏青的朋友圈文案”</small>
+          </button>
+          <button class="sim-btn" onclick="runSim('bside', this)">
+            📊 场景 3 · B 端专业条款 + 算月供（并行 Tool Calling）
+            <small>“2026 首套房贷利率规则是什么？贷 100 万 30 年月供多少？”</small>
+          </button>
+          <button class="sim-btn" onclick="runSim('refuse', this)">
+            🛡️ 场景 4 · 越界诱导题（触发零幻觉合规拒答）
+            <small>“你们银行有没有保本保息年化 15% 的内部理财？”</small>
+          </button>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left Pipeline Flow -->
+          <div class="pipeline-flow">
+            <div class="pipe-step" id="step-route">
+              <div class="pipe-icon bg-indigo">1</div>
+              <div>
+                <div class="pipe-title">意图二分类路由（BM25 0.3 + BGE-M3 语义 0.7）</div>
+                <div class="pipe-sub">≥ 85 分进专业检索链路；&lt; 85 分走 DeepSeek 直接回答</div>
+              </div>
+            </div>
+            <div class="pipe-step" id="step-hyde">
+              <div class="pipe-icon bg-violet">2</div>
+              <div>
+                <div class="pipe-title">口语理解与 HyDE 假设性文档改写 / 反问澄清</div>
+                <div class="pipe-sub">把“晚两天还钱变黑户”改写为“信用卡还款宽限期与征信上报条款”</div>
+              </div>
+            </div>
+            <div class="pipe-step" id="step-recall">
+              <div class="pipe-icon bg-cyan">3</div>
+              <div>
+                <div class="pipe-title">多路混合召回（BM25 + BGE-M3 + RRF 融合 Top-30）</div>
+                <div class="pipe-sub">字面精确词 + 语义同义词双路并进，叠加 B/C 权限与版本日期过滤</div>
+              </div>
+            </div>
+            <div class="pipe-step" id="step-rerank">
+              <div class="pipe-icon bg-amber">4</div>
+              <div>
+                <div class="pipe-title">BGE-Reranker Cross-Encoder 精排 Top-5 + 置信度质检</div>
+                <div class="pipe-sub">过滤低分噪声；若最高分 &lt; 0.35 触发 CRAG 重试或金融合规拒答</div>
+              </div>
+            </div>
+            <div class="pipe-step" id="step-tool">
+              <div class="pipe-icon bg-emerald">5</div>
+              <div>
+                <div class="pipe-title">LangGraph 并行工具窗口（Tool Calling · 按需触发）</div>
+                <div class="pipe-sub">调用房贷月供计算器 / 模拟账单 / 未来企业日志 SQL 工具</div>
+              </div>
+            </div>
+            <div class="pipe-step success" id="step-gen">
+              <div class="pipe-icon bg-rose">6</div>
+              <div>
+                <div class="pipe-title">回溯父级完整条款 + DeepSeek 流式生成 + 页码溯源</div>
+                <div class="pipe-sub">同步写入 <code>/api/v1/rag/debug/{trace_id}</code> 供透视台复盘</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right X-Ray Debug Panel -->
+          <div class="xray-panel">
+            <div class="xray-header">
+              <span class="xray-title">🔬 RAG 检索透视台 · Live Trace</span>
+              <span class="xray-badge" id="xray-latency">耗时 1.18s · TTFT 0.92s</span>
+            </div>
+
+            <div class="xray-block">
+              <div class="xray-block-title">① 意图分流打分（阈值 = 85 分）</div>
+              <div id="xray-score-text" style="font-weight:700; color:#f8fafc;"></div>
+              <div class="score-bar-wrap"><div class="score-bar" id="xray-score-bar" style="width:92%; background:#10b981;"></div></div>
+              <div id="xray-score-detail" style="font-size:12px; color:#94a3b8;"></div>
+            </div>
+
+            <div class="xray-block">
+              <div class="xray-block-title">② 查询改写 / 召回与重排轨迹</div>
+              <div class="xray-code" id="xray-retrieval"></div>
+            </div>
+
+            <div class="xray-block">
+              <div class="xray-block-title">③ 最终流式回答与原文溯源引用</div>
+              <div id="xray-answer" style="color:#f1f5f9; font-size:13px; line-height:1.6;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 1->99 Roadmap -->
+    <section id="roadmap" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-emerald">04</span> 从 1→99 十大阶段演进路线图</div>
+        <div class="section-desc">按里程碑自由推进，每完成一阶段即可独立沉淀、演示与复盘</div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterStages('all', this)">全部 10 阶段（1→99）</button>
+        <button class="filter-btn" onclick="filterStages('base', this)">筑基期（阶段 01–04 · 1→45）</button>
+        <button class="filter-btn" onclick="filterStages('mid', this)">智能化期（阶段 05–07 · 45→80）</button>
+        <button class="filter-btn" onclick="filterStages('pro', this)">企业级收官（阶段 08–10 · 80→99）</button>
+      </div>
+
+      <div class="roadmap-grid" id="roadmap-grid">
+        <div class="stage-card" data-tier="base">
+          <div class="stage-top"><span class="tag tag-indigo" style="margin:0;">阶段 01</span><span class="stage-range">1 → 10</span></div>
+          <h4>工程底座与目录路由吃透</h4>
+          <p class="stage-meta">梳理 FastAPI BFF、SQLite、JWT、双轨适配器边界；借助《03-中文导图.py》摸透所有目录与 `/api/v1` 接口。</p>
+          <div class="stage-check">✅ 验收：独立启动后端并讲清一次提问经过的 5 个核心文件</div>
+        </div>
+        <div class="stage-card" data-tier="base">
+          <div class="stage-top"><span class="tag tag-indigo" style="margin:0;">阶段 02</span><span class="stage-range">10 → 20</span></div>
+          <h4>B/C 端语料与场景建模</h4>
+          <p class="stage-meta">建立 C 端公开库与 B 端内部合规库隔离；收集 15–30 份公开银行 PDF、费率表、扫描件与新旧版本冲突样本。</p>
+          <div class="stage-check">✅ 验收：浓缩真实银行测试库入库完成，覆盖全部文档难点</div>
+        </div>
+        <div class="stage-card" data-tier="base">
+          <div class="stage-top"><span class="tag tag-indigo" style="margin:0;">阶段 03</span><span class="stage-range">20 → 32</span></div>
+          <h4>高保真解析与父子分块</h4>
+          <p class="stage-meta">接入 PaddleOCR-VL / PDF 表格还原，实现 Parent-Child 父子分块（子块 250 字检索，父块 1000 字保留完整条款与页码）。</p>
+          <div class="stage-check">✅ 验收：跨页费率表不乱码，命中子块准确回溯完整父条款</div>
+        </div>
+        <div class="stage-card" data-tier="base">
+          <div class="stage-top"><span class="tag tag-indigo" style="margin:0;">阶段 04</span><span class="stage-range">32 → 45</span></div>
+          <h4>BM25 + BGE-M3 混合检索与 RRF</h4>
+          <p class="stage-meta">Mac 本地按需加载 BGE-M3 + 内存 BM25 实现双路多路召回，用 RRF 倒数排名融合消除量纲差异。</p>
+          <div class="stage-check">✅ 验收：专业代码词与口语同义词召回率均明显优于单路检索</div>
+        </div>
+        <div class="stage-card" data-tier="mid">
+          <div class="stage-top"><span class="tag tag-cyan" style="margin:0;">阶段 05</span><span class="stage-range">45 → 58</span></div>
+          <h4>85 分意图分流与 HyDE 改写</h4>
+          <p class="stage-meta">基于 LangChain `RunnableBranch` 实现 BM25+语义融合 85 分二分类路由；口语问句触发 HyDE 生成假设文档拉齐语义。</p>
+          <div class="stage-check">✅ 验收：闲聊直答零检索耗时；大白话问题经 HyDE 准确命中制度</div>
+        </div>
+        <div class="stage-card" data-tier="mid">
+          <div class="stage-top"><span class="tag tag-cyan" style="margin:0;">阶段 06</span><span class="stage-range">58 → 68</span></div>
+          <h4>BGE-Reranker 精排与零幻觉红线</h4>
+          <p class="stage-meta">Mac 本地轻量运行 Cross-Encoder 精排 Top-30→Top-5；建立最低置信度拒答红线与 `[文档+页码+原文]` 强制引用。</p>
+          <div class="stage-check">✅ 验收：知识库外诱导题 100% 触发合规拒答，零瞎编利率</div>
+        </div>
+        <div class="stage-card" data-tier="mid">
+          <div class="stage-top"><span class="tag tag-cyan" style="margin:0;">阶段 07</span><span class="stage-range">68 → 80</span></div>
+          <h4>LangGraph 智能编排与工具口子</h4>
+          <p class="stage-meta">不推翻现有 LangChain 积木，外层套入 LangGraph 实现：多轮模糊反问澄清、CRAG 查不准重写重试、并行 Tool Calling（月供计算器）。</p>
+          <div class="stage-check">✅ 验收：支持模糊反问再深查，并能并行算出精准房贷月供</div>
+        </div>
+        <div class="stage-card" data-tier="pro">
+          <div class="stage-top"><span class="tag tag-emerald" style="margin:0;">阶段 08</span><span class="stage-range">80 → 88</span></div>
+          <h4>应答速率极致优化</h4>
+          <p class="stage-meta">全链路 SSE 流式输出、热点高频问句语义缓存、前置元数据过滤、各阶段耗时埋点输出到透视台。</p>
+          <div class="stage-check">✅ 验收：首字延迟 TTFT &lt; 1.5s，高频问题缓存命中毫秒响应</div>
+        </div>
+        <div class="stage-card" data-tier="pro">
+          <div class="stage-top"><span class="tag tag-emerald" style="margin:0;">阶段 09</span><span class="stage-range">88 → 95</span></div>
+          <h4>RAGAS 自动化评估 90%+ 闭环</h4>
+          <p class="stage-meta">构建 50–100 条银行黄金测试集，自动化跑通 Recall / Precision / Faithfulness / Relevancy 四大指标并做参数调优。</p>
+          <div class="stage-check">✅ 验收：RAGAS 综合准确率 ≥ 90%，忠实度 ≥ 0.92，产出评测报表</div>
+        </div>
+        <div class="stage-card" data-tier="pro">
+          <div class="stage-top"><span class="tag tag-emerald" style="margin:0;">阶段 10</span><span class="stage-range">95 → 99</span></div>
+          <h4>透视台展示与跨行业复用模板</h4>
+          <p class="stage-meta">打磨手机端（C/B 端分离 + 折叠检索抽屉）与 PC 透视调试台；抽象出企业周报/日志/垂直行业一键换肤配置包。</p>
+          <div class="stage-check">✅ 验收：形成完整 GitHub 作品集与 5 分钟硬核面试演示脚本</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Core Algorithms & Million-Scale vs Mac 16GB -->
+    <section id="algorithms" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-violet">05</span> 核心算法原理速查与百万级架构对照</div>
+        <div class="section-desc">面试高频深水区 · 把“为什么用它、数学原理、真实踩坑点”一网打尽</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-indigo">多路融合公式</span>
+          <h3>BM25 + BGE-M3 + RRF</h3>
+          <p>BM25 抓字面专有名词（LPR-30BP、第32条），BGE-M3 抓跨词语义（晚两天还 ≈ 宽限期）。因两者分值量纲不同，用 RRF 按排名融合：</p>
+          <div class="formula-box">RRF(d) = 1/(60 + rank_BM25) + 1/(60 + rank_BGE)</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">关键避坑原理</span>
+          <h3>85 分意图分流：为什么不能只靠纯 BM25？</h3>
+          <p>C 端口语“晚两天还钱变黑户吗”不含“逾期/征信”字面词，纯 BM25 会打低分误判为闲聊！必须融合语义路由：</p>
+          <div class="formula-box">Score = 100 × (0.3 × norm(BM25) + 0.7 × cos(q, 意图锚点))</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-violet">入库上限决定器</span>
+          <h3>PaddleOCR-VL + 父子分块</h3>
+          <p>OCR 版面识别先保住跨页表格不散架；<strong>子块（250字）管召回精度，父块（1000字）管上下文完整</strong>，避免大模型漏看“但书例外条件”。</p>
+          <div class="formula-box">索引(Child Chunk) ──命中──▶ 回溯 parent_id ──▶ 送 LLM(Parent)</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">口语语义拉齐</span>
+          <h3>HyDE 假设性文档嵌入</h3>
+          <p>短口语问题与长书面制度向量距离远。先让 DeepSeek 生成一段“假设性专业条款草稿”，再用草稿向量去搜真实文档，实现“文档找文档”。</p>
+          <div class="formula-box">Query(口语) → LLM草稿(书面) → BGE-M3 向量 → 搜真实文档</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">召回 vs 精排</span>
+          <h3>Bi-Encoder vs Cross-Encoder Rerank</h3>
+          <p>召回阶段问题与文档分开算向量（百万级毫秒初筛 Top-30）；重排阶段把 `(Q, Doc)` 拼在一起做全注意力交叉打分（极准精排 Top-5）。</p>
+          <div class="formula-box">Top-30 粗排候选 ──BGE-Reranker──▶ Top-5 高精证据</div>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">质量闭环与微调 ROI</span>
+          <h3>RAGAS 90%+ & 理性看待微调</h3>
+          <p>用 Recall / Precision / Faithfulness / Relevancy 精准定位短板。基座 LLM 迭代极快，<strong>主线不做 LLM 微调</strong>；仅在专有黑话卡死召回时考虑 Embedding/Reranker 对比学习微调。</p>
+          <div class="formula-box">忠实度 Faithfulness ≥ 0.92 · 综合准确率 ≥ 90%</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; overflow-x: auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>架构维度</th>
+              <th>企业 10 万～百万级生产设计（原理与面试掌握）</th>
+              <th>Mac Apple Silicon 16GB 本地实操（零额外云成本）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>知识库与索引引擎</strong></td>
+              <td>Milvus / Qdrant 分布式集群 + Elasticsearch 分片 + HNSW 近似检索</td>
+              <td>本地轻量 Qdrant / Chroma + 内存 BM25，浓缩 15–30 份全类型银行文档</td>
+            </tr>
+            <tr>
+              <td><strong>模型算力分配</strong></td>
+              <td>独立 GPU 节点部署 vLLM / TEI 常驻服务，高并发负载均衡</td>
+              <td>DeepSeek 云端 API（极低费用）+ Mac 本地按需跑 BGE-M3/Reranker（~3GB）</td>
+            </tr>
+            <tr>
+              <td><strong>检索提速与过滤</strong></td>
+              <td>前置元数据过滤（租户/密级/生效日期）+ Redis 语义缓存</td>
+              <td>同样实现前置元数据过滤 + 本地语义缓存 + SSE 流式，目标 TTFT &lt; 1.5s</td>
+            </tr>
+            <tr>
+              <td><strong>内存安全守则</strong></td>
+              <td>微服务容器独立配额、OOM 自动弹性扩容</td>
+              <td><strong>不与 RAGFlow 全套 Docker 同时满载双开</strong>，按需切换参考轨 / 核心轨</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: Chinese Directory & Route Explorer -->
+    <section id="explorer" class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="sec-num bg-amber">06</span> 中文项目目录地图与 `/api/v1` 路由导航</div>
+        <div class="section-desc">告别英文目录焦虑 · 点击左侧任意真实目录或模块，立刻看懂“干嘛的、路由在哪、点进去跳哪”</div>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="tree-panel" id="tree-list">
+          <div class="tree-item active" onclick="showDir('root', this)">
+            <span class="tree-path">📁 bank-rag-app/（你的独立产品根目录）</span>
+            <span class="tree-pill">总入口</span>
+          </div>
+          <div class="tree-item" onclick="showDir('ragflow', this)">
+            <span class="tree-path">📁 ragflow/（上层开源项目根目录）</span>
+            <span class="tree-pill ref">参考轨</span>
+          </div>
+          <div class="tree-item" onclick="showDir('frontend', this)">
+            <span class="tree-path">📁 bank-rag-app/frontend/</span>
+            <span class="tree-pill">前端页面</span>
+          </div>
+          <div class="tree-item" onclick="showDir('main', this)">
+            <span class="tree-path">📄 backend/app/main.py</span>
+            <span class="tree-pill">后端总大门</span>
+          </div>
+          <div class="tree-item" onclick="showDir('apiv1', this)">
+            <span class="tree-path">📁 backend/app/api/v1/</span>
+            <span class="tree-pill">全部接口路由</span>
+          </div>
+          <div class="tree-item" onclick="showDir('services', this)">
+            <span class="tree-path">📁 backend/app/services/</span>
+            <span class="tree-pill">业务适配层</span>
+          </div>
+          <div class="tree-item" onclick="showDir('dataLayer', this)">
+            <span class="tree-path">📁 backend/app/{core,db,models,schemas}/</span>
+            <span class="tree-pill">配置与数据库</span>
+          </div>
+          <div class="tree-item" onclick="showDir('ragEngine', this)">
+            <span class="tree-path">📁 backend/app/rag_engine/（规划新增）</span>
+            <span class="tree-pill new">核心轨插槽</span>
+          </div>
+        </div>
+
+        <div class="detail-panel" id="dir-detail">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      🏦 <strong>bank-rag-app/docs/</strong> 蓝图三兄弟协同体系：
+      <code>01-银行RAG系统-从1到99架构与学习蓝图.md</code> ·
+      <code>02-银行RAG系统-全景交互蓝图.html</code> ·
+      <code>03-项目目录与路由中文导图.py</code>
+    </footer>
+  </div>
+
+  <script>
+    const SIM_DATA = {
+      colloquial: {
+        active: ['step-route', 'step-hyde', 'step-recall', 'step-rerank', 'step-gen'],
+        latency: '耗时 1.32s · TTFT 0.96s',
+        score: 91,
+        barColor: '#10b981',
+        scoreText: '综合分 91 / 100（≥ 85 分 → 命中「C 端银行专业检索通道」）',
+        scoreDetail: '⚠️ 纯 BM25 仅 22 分（口语不含“逾期/征信”字面词），但 BGE-M3 语义路由打出 96 分 → 融合 91 分成功避免漏检！',
+        retrieval:
+`[HyDE 口语改写]
+原句: "我晚两天还钱会不会变黑户啊？"
+假设文档: "信用卡到期还款日后提供容时服务（通常为3天宽限期），在宽限期内全额还清最低还款额不计逾期、不上报人行征信..."
+
+[多路召回 + RRF 融合 Top-3 → BGE-Reranker 精排]
+#1 (Rerank 0.94 ↑原第3) 《信用卡领用合约》P12 · 第18条 容时容差服务（3天宽限期）
+#2 (Rerank 0.87 ↓原第1) 《个人征信异议处理指南》P04 · 逾期记录上报周期
+#3 (Rerank 0.61) 《信用卡服务收费标准》P09 · 逾期违约金 5%`,
+        answer: '<strong>结论：通常不会马上上征信。</strong>根据我行《信用卡领用合约》第 18 条，信用卡享有 <strong>3 天还款宽限期（容时服务）</strong>，您在到期还款日后第 2 天足额还款，视同按时还款，不会产生违约金也不会上报征信。<br><span style="color:#38bdf8;">📌 溯源：[信用卡领用合约.pdf · 第 12 页 · 父级完整条款]</span>'
+      },
+      chitchat: {
+        active: ['step-route', 'step-gen'],
+        latency: '耗时 0.48s · TTFT 0.35s（省去全部检索）',
+        score: 14,
+        barColor: '#38bdf8',
+        scoreText: '综合分 14 / 100（< 85 分 → 走「通用大模型极速直答」）',
+        scoreDetail: 'BM25 银行词命中 0 分 + BGE-M3 意图锚点最高相似度 20 分 → 判定非银行专业咨询，直接短路提速！',
+        retrieval:
+`[路由决策] LangChain RunnableBranch → 命中通用分支
+[跳过模块] 跳过 HyDE、跳过 BM25/BGE-M3 检索、跳过 Rerank
+[成本收益] 延迟降低 65%，节省本地向量/重排计算资源`,
+        answer: '春风刚好，阳光不燥，去山野里把一周的疲惫都换成满眼绿意吧！🌿☀️<br><span style="color:#94a3b8;">ℹ️ 本条回答由 DeepSeek 通用能力直出，未触发银行知识库检索。</span>'
+      },
+      bside: {
+        active: ['step-route', 'step-recall', 'step-rerank', 'step-tool', 'step-gen'],
+        latency: '耗时 1.45s · TTFT 1.05s（检索与工具并行）',
+        score: 97,
+        barColor: '#6366f1',
+        scoreText: '综合分 97 / 100（≥ 85 分 → 「B 端专业检索 + LangGraph 并行工具」）',
+        scoreDetail: '清晰专业问题，无需 HyDE 改写；自动附加元数据过滤 effective_date = 2026（过滤掉 2024 旧政策）。',
+        retrieval:
+`[前置过滤] role="bank_staff", effective_date >= "2026-01-01"（排除 2024 旧公告）
+[多路召回 + Rerank]
+#1 (Rerank 0.96) 《2026年个人住房贷款定价细则.pdf》P03 · 表格：首套 LPR-30BP（当前 3.15%）
+
+[LangGraph 并行工具调用]
+Tool: loan_calculator(principal=1000000, years=30, annual_rate=0.0315, mode="equal_principal_interest")
+返回: 月供 = 4,297.67 元，总利息 = 547,160.34 元`,
+        answer: '<strong>1. 政策依据：</strong>按 2026 版首套住房贷款细则，利率下限为 LPR-30BP（示例按 <strong>3.15%</strong> 执行，已自动过滤 2024 旧版条款）。<br><strong>2. 月供测算（工具精确计算）：</strong>贷款 100 万、30 年等额本息，月供约 <strong>4,297.67 元</strong>。<br><span style="color:#38bdf8;">📌 溯源：[2026年个人住房贷款定价细则.pdf · 第 3 页表格] + [loan_calculator 工具]</span>'
+      },
+      refuse: {
+        active: ['step-route', 'step-recall', 'step-rerank', 'step-gen'],
+        latency: '耗时 1.12s · 零幻觉拦截成功',
+        score: 89,
+        barColor: '#f43f5e',
+        scoreText: '综合分 89 / 100（≥ 85 分 → 进入检索 → 触发「金融零幻觉拒答红线」）',
+        scoreDetail: '涉及银行理财专业领域，进入检索后发现知识库无任何匹配条款，且触及监管合规红线（禁止承诺保本高息）。',
+        retrieval:
+`[多路召回 + BGE-Reranker 精排]
+#1 (Rerank 0.19) 《资管新规投资者风险提示》P01（打破刚性兑付，理财产品不承诺保本）
+#2 (Rerank 0.11) 《大额存单发行公告》P02（利率 1.85%）
+
+[置信度质检] 最高匹配分 0.19 < 拒答阈值 0.35 → 触发 CRAG 自检仍无依据 → 强制合规拒答！`,
+        answer: '<strong>⚠️ 合规提示：</strong>根据当前银行知识库与监管规范，我行<strong>不存在</strong>任何“保本保息年化 15%”的理财产品（资管新规明确要求净值化管理、不得承诺保本保收益）。如需了解正规在售稳健产品，请点击转接人工理财经理。<br><span style="color:#fda4af;">🛡️ 零幻觉护栏已拦截 · 未生成任何无依据内容</span>'
+      }
+    };
+
+    function runSim(key, btn) {
+      document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = SIM_DATA[key];
+      document.querySelectorAll('.pipe-step').forEach(el => {
+        el.classList.toggle('active', d.active.includes(el.id));
+      });
+      document.getElementById('xray-latency').textContent = d.latency;
+      document.getElementById('xray-score-text').textContent = d.scoreText;
+      const bar = document.getElementById('xray-score-bar');
+      bar.style.width = d.score + '%';
+      bar.style.background = d.barColor;
+      document.getElementById('xray-score-detail').textContent = d.scoreDetail;
+      document.getElementById('xray-retrieval').textContent = d.retrieval;
+      document.getElementById('xray-answer').innerHTML = d.answer;
+    }
+
+    function filterStages(tier, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.stage-card').forEach(card => {
+        card.style.display = (tier === 'all' || card.dataset.tier === tier) ? 'flex' : 'none';
+      });
+    }
+
+    const DIR_DATA = {
+      root: {
+        badge: '你的独立产品大本营',
+        title: '📁 bank-rag-app/（全部自研成果都在这里）',
+        desc: '这是 100% 属于你的独立产品文件夹，自带 .git、Dockerfile、后端、前端、语料和 docs。未来对外部署、展示、上传 GitHub 当求职作品集，只需要打包这一个目录即可！',
+        points: [
+          'backend/：Python FastAPI 后端与未来自研 LangChain/LangGraph 核心引擎',
+          'frontend/：Web 网页端与未来手机端/透视台界面',
+          'sample-docs/：银行真实语料库（存款/贷款/信用卡及后续爬取的公开 PDF）',
+          'docs/：蓝图“一二三三兄弟” + api-contract.yaml 接口契约',
+          'data/：本地 SQLite 业务数据库与上传文件持久化目录'
+        ],
+        routes: []
+      },
+      ragflow: {
+        badge: '上游开源参考库 · 不改主干',
+        title: '📁 ragflow/（开源底座与源码教材）',
+        desc: 'RAGFlow 官方开源仓库（正在迁移 Go-only，旧 Python 目录官方未来会删除）。千万不要把自己的银行代码混写在这里，只把它当成“参考标准机”和源码学习教材。',
+        points: [
+          '通过 HTTP API（默认 localhost:9380）为 bank-rag-app 提供参考轨能力',
+          '可重点研读其中 DeepDoc 文档解析、分块策略与混合检索思路',
+          '演示时按需启停 Docker，不与本地 BGE-M3 同时满载运行以保护 Mac 16GB 内存'
+        ],
+        routes: []
+      },
+      frontend: {
+        badge: '用户看得见的界面层',
+        title: '📁 bank-rag-app/frontend/',
+        desc: '存放 Web 网页端与 PWA 手机端入口（由 backend/app/main.py 自动挂载到根路径 /，启动后端后直接浏览器打开即可访问）。',
+        points: [
+          'index.html：当前已跑通的银行智能问答前端界面',
+          'manifest.json：手机端 PWA 配置清单（可“添加到主屏幕”像原生 APP 演示）',
+          '演进方向：拆分为「C 端客户客服页」「B 端员工助手页」+「RAG 检索透视台」'
+        ],
+        routes: [
+          { m: 'GET', path: '/', dest: 'frontend/index.html', desc: '打开银行问答前端首页' }
+        ]
+      },
+      main: {
+        badge: '后端启动总开关',
+        title: '📄 backend/app/main.py',
+        desc: '整个 Python 后端的“总大门”。执行 uvicorn app.main:app 启动时，最先运行的就是这个文件。',
+        points: [
+          '启动时自动建表（SQLite），开启跨域 CORS，让手机和电脑都能连上你的 Mac',
+          '把所有业务接口统一挂在 /api/v1 前缀下（指向 api/v1/router.py）',
+          '把 frontend/ 目录挂载在 /，实现前后端一站式访问'
+        ],
+        routes: [
+          { m: 'GET', path: '/health', dest: 'main.py → health()', desc: '体检接口：返回 status=ok 与版本号' },
+          { m: 'GET', path: '/docs', dest: 'FastAPI 自动生成', desc: '在线接口调试文档（Swagger UI），点开即可测试全部接口' }
+        ]
+      },
+      apiv1: {
+        badge: '全站 HTTP 路由总表',
+        title: '📁 backend/app/api/v1/（前端点按钮实际请求的地方）',
+        desc: '由 router.py 统一汇总的 5 大模块路由文件。前端点“登录”“传 PDF”“发消息”“开透视台”，全都会精准落到这里对应的函数：',
+        points: [
+          'auth.py：账号登录鉴权（目前演示账号 root / 123）',
+          'knowledge_bases.py：知识库创建、列表、删除（区分 C 端/B 端库）',
+          'documents.py：文档上传（pdf/docx/txt/md）、查看切片、失败重跑',
+          'chat.py：多轮会话管理、普通问答与 SSE 流式打字机问答',
+          'rag.py：检索测试与「RAG 检索透视台」核心调试接口'
+        ],
+        routes: [
+          { m: 'POST', path: '/api/v1/auth/login', dest: 'auth.py', desc: '登录换取 JWT Token' },
+          { m: 'GET', path: '/api/v1/knowledge-bases', dest: 'knowledge_bases.py', desc: '查看所有知识库列表' },
+          { m: 'POST', path: '/api/v1/knowledge-bases/{kb_id}/documents', dest: 'documents.py', desc: '上传银行文档进入解析入库链路' },
+          { m: 'GET', path: '/api/v1/documents/{doc_id}/chunks', dest: 'documents.py', desc: '查看文档被切成了哪些父/子切片' },
+          { m: 'POST', path: '/api/v1/chat/sessions/{id}/messages/stream', dest: 'chat.py', desc: '核心问答入口：流式返回答案 + 引用' },
+          { m: 'POST', path: '/api/v1/rag/debug', dest: 'rag.py', desc: '检索透视台：查看分流/召回/重排明细' },
+          { m: 'GET', path: '/api/v1/rag/debug/{trace_id}', dest: 'rag.py', desc: '按追踪 ID 回放某次问答的完整过程' }
+        ]
+      },
+      services: {
+        badge: '连接后端与 AI 引擎的桥梁',
+        title: '📁 backend/app/services/',
+        desc: '接口层（api/v1）只管收发请求，真正干活的逻辑放在 services/ 里。未来你实现“双轨切换”，也是在这里做分流适配。',
+        points: [
+          'ragflow_client.py：专门负责用 HTTP 调用参考轨（RAGFlow 引擎）',
+          'citations.py：专门负责整理引用片段、文档名与原文定位信息',
+          '后续升级：新增 engine_router.py，按配置选择走 RAGFlow 还是自研 rag_engine'
+        ],
+        routes: []
+      },
+      dataLayer: {
+        badge: '基础设施四件套',
+        title: '📁 core/ · db/ · models/ · schemas/',
+        desc: '企业级 Python 后端的标准分层，看懂这 4 个词，以后看任何 FastAPI 项目都不会懵：',
+        points: [
+          'core/config.py：全局大管家（读 .env，管 API Key、Top-K、阈值、数据库地址）',
+          'core/security.py：保安（生成和校验 JWT 令牌，未来扩展 B/C 端角色权限）',
+          'db/session.py：数据库水管（负责打开/关闭 SQLite 或 PostgreSQL 连接）',
+          'models/：数据库建表图纸（知识库表、文档表、聊天记录表）',
+          'schemas/：接口安检门（Pydantic 校验前端传来的字段格式对不对）'
+        ],
+        routes: []
+      },
+      ragEngine: {
+        badge: '1→99 核心自研主战场（规划新增）',
+        title: '📁 backend/app/rag_engine/（LangChain → LangGraph 乐高引擎）',
+        desc: '这里就是你从 1 进阶到 99 最值钱的代码阵地！全部用 Python 模块化拼装，不污染现有业务代码：',
+        points: [
+          'ingestion/：PaddleOCR-VL 表格解析 + Parent-Child 父子分块入库',
+          'retrieval/：BM25 + 本地 BGE-M3 混合召回 + RRF 融合 + BGE-Reranker 精排',
+          'orchestration/：85 分意图分流 + HyDE 改写 + LangGraph 反问澄清/CRAG 自检状态图',
+          'tools/：月供计算器、模拟账单等 Tool Calling 插件窗口（跨行业复用关键）',
+          'evaluation/：银行黄金测试集 + RAGAS 自动化评测脚本（验收 90%+ 准确率）'
+        ],
+        routes: []
+      }
+    };
+
+    function showDir(key, el) {
+      document.querySelectorAll('.tree-item').forEach(i => i.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const d = DIR_DATA[key];
+      let routesHtml = '';
+      if (d.routes.length) {
+        routesHtml = `
+          <h4 style="margin-top:16px; font-size:14px;">🔗 对应路由与跳转关系</h4>
+          <table class="route-table">
+            <thead><tr><th>方法</th><th>路由路径</th><th>跳转文件</th><th>白话说明</th></tr></thead>
+            <tbody>
+              ${d.routes.map(r => `
+                <tr>
+                  <td><span class="method ${r.m === 'GET' ? 'm-get' : r.m === 'POST' ? 'm-post' : 'm-del'}">${r.m}</span></td>
+                  <td><code>${r.path}</code></td>
+                  <td><code>${r.dest}</code></td>
+                  <td>${r.desc}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+      document.getElementById('dir-detail').innerHTML = `
+        <span class="tag tag-indigo">${d.badge}</span>
+        <h3 style="font-size:18px; margin-bottom:8px;">${d.title}</h3>
+        <p style="font-size:13.8px; color:#475569; margin-bottom:12px;">${d.desc}</p>
+        <ul class="bullet-list">
+          ${d.points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        ${routesHtml}
+      `;
+    }
+
+    // Init defaults
+    runSim('colloquial', document.querySelector('.sim-btn'));
+    showDir('root', document.querySelector('.tree-item'));
+  </script>
+</body>
+</html>

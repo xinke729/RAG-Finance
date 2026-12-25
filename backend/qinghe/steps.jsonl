@@ -1,0 +1,4 @@
+{"concurrency": 1, "seconds": 300, "requests": 299, "errors": 0, "rps": 0.99, "first_p95": 47.78, "ms": [21.36, 52.86, 500.51], "rss_MB": 173.46}
+{"concurrency": 5, "seconds": 300, "requests": 1500, "errors": 0, "rps": 4.99, "first_p95": 32.86, "ms": [20.27, 36.03, 57.23], "rss_MB": 84.9}
+{"concurrency": 10, "seconds": 300, "requests": 3000, "errors": 0, "rps": 9.98, "first_p95": 49.68, "ms": [28.65, 53.99, 82.73], "rss_MB": 86.18}
+{"concurrency": 20, "seconds": 300, "requests": 6000, "errors": 0, "rps": 19.97, "first_p95": 68.85, "ms": [45.0, 71.49, 98.6], "rss_MB": 89.08}

@@ -21,7 +21,10 @@ class Settings(BaseSettings):
     root_username: str = "root"
     root_password: str = "123"
 
-    # RAGFlow 对接（路线 A：RAGFlow 作 RAG 内核）
+    # 双轨引擎开关：reference=RAGFlow 参考轨；core=自研 LangChain/LangGraph 核心轨
+    engine_mode: str = "reference"
+
+    # RAGFlow 对接（引用轨）
     ragflow_base_url: str = "http://localhost:9380"
     ragflow_api_key: str = ""
     ragflow_embedding_model: str = "BAAI/bge-small-zh-v1.5@Builtin"

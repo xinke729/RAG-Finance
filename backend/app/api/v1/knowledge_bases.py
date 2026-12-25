@@ -14,11 +14,18 @@ router = APIRouter(tags=["knowledge-bases"])
 
 @router.get("/knowledge-bases", response_model=list[KBOut])
 def list_kbs(
-    db: Session = Depends(get_db), _: CurrentUser = Depends(get_current_user)
+    tenant: str | None = None,
+    db: Session = Depends(get_db),
+    _: CurrentUser = Depends(get_current_user),
 ):
-    return db.execute(
-        select(KnowledgeBase).order_by(KnowledgeBase.created_at)
-    ).scalars().all()
+    stmt = select(KnowledgeBase).order_by(KnowledgeBase.created_at)
+    if tenant:
+        stmt = (
+            select(KnowledgeBase)
+            .where(KnowledgeBase.tenant == tenant)
+            .order_by(KnowledgeBase.created_at)
+        )
+    return db.execute(stmt).scalars().all()
 
 
 @router.post("/knowledge-bases", response_model=KBOut, status_code=201)
@@ -37,6 +44,7 @@ def create_kb(
     kb = KnowledgeBase(
         name=body.name,
         description=body.description,
+        tenant=body.tenant or "C",
         ragflow_dataset_id=dataset_id,
         ragflow_chat_id="",
     )

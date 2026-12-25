@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#174c45">
+  <title>清禾银行 · 智能客户服务</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 桌面端左侧导航栏 -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#qhGradDesktop)"/>
+            <path d="M18 8C13.5 11.2 11 15.2 11 19.6C11 23.8 14.1 27 18 27C21.9 27 25 23.8 25 19.6C25 15.2 22.5 11.2 18 8Z" stroke="#E9F2EE" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18 11.5V26.5" stroke="#C8A96A" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 17.5C15.8 16.5 14.3 15.3 13.5 14" stroke="#E9F2EE" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M18 21.5C20.2 20.5 21.7 19.3 22.5 18" stroke="#E9F2EE" stroke-width="1.3" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="qhGradDesktop" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1E5D54"/>
+                <stop offset="1" stop-color="#103630"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">清禾银行</span>
+          <span class="brand-en">QINGHE BANK</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item is-active" data-nav="home" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.8V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.8"/>
+          </svg>
+          <span>服务首页</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="chat">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+            <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+          </svg>
+          <span>智能客服</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span>服务指南</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/>
+          </svg>
+          <span>个人中心</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-user-card" id="desktop-user-btn" data-nav="profile">
+          <span class="user-avatar-sm" id="desktop-user-avatar">客</span>
+          <span class="sidebar-user-meta">
+            <span class="sidebar-user-name" id="desktop-user-name">未登录</span>
+            <span class="sidebar-user-sub" id="desktop-user-sub">点击登录保存咨询记录</span>
+          </span>
+        </button>
+        <p class="sidebar-disclaimer">
+          本渠道仅基于公开样例条款提供业务规则问答，不办理真实交易，亦不支持转接人工坐席。
+        </p>
+      </div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <div class="app-main-wrap">
+      <!-- 移动端顶部栏 -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="url(#qhGradMobile)"/>
+            <path d="M18 8C13.5 11.2 11 15.2 11 19.6C11 23.8 14.1 27 18 27C21.9 27 25 23.8 25 19.6C25 15.2 22.5 11.2 18 8Z" stroke="#E9F2EE" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 11.5V26.5" stroke="#C8A96A" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="qhGradMobile" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1E5D54"/>
+                <stop offset="1" stop-color="#103630"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="mobile-brand-copy">
+            <span class="mobile-brand-title">清禾银行</span>
+            <span class="mobile-brand-sub" id="mobile-view-title">智能客户服务</span>
+          </div>
+        </div>
+        <button type="button" class="mobile-user-pill" id="mobile-user-btn" data-nav="profile">
+          <span class="status-dot" id="mobile-user-dot"></span>
+          <span id="mobile-user-label">登录 / 注册</span>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <!-- 视图 1：首页 -->
+        <section id="view-home" class="view is-active" aria-label="服务首页">
+          <div class="container">
+            <!-- 主视觉 Hero：水墨青绿梯田横图 -->
+            <div class="hero-card">
+              <div class="hero-media">
+                <img src="landscape.png" alt="清禾银行水墨青绿梯田主视觉" class="hero-img">
+                <div class="hero-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="hero-content">
+                <div class="hero-kicker">
+                  <span class="hero-badge">清禾贷</span>
+                  <span class="hero-dot" aria-hidden="true"></span>
+                  <span class="hero-kicker-text">在线咨询</span>
+                </div>
+                <h1 class="hero-title">消费贷服务</h1>
+                <p class="hero-subtitle">还款安排、费用明细、扣款异常，随时问清禾。</p>
+                <form id="home-quick-form" class="hero-search" novalidate>
+                  <label class="sr-only" for="home-quick-input">输入您的业务咨询问题</label>
+                  <input
+                    id="home-quick-input"
+                    type="text"
+                    maxlength="300"
+                    placeholder="例如，提前还款需要手续费吗？"
+                    autocomplete="off"
+                  >
+                  <button type="submit" class="btn btn-primary hero-search-btn">立即咨询</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- 服务健康指标栏 -->
+            <div class="metrics-bar" aria-live="polite">
+              <div class="metric-item">
+                <span class="metric-dot is-online" id="health-dot"></span>
+                <span class="metric-label">问答服务</span>
+                <strong class="metric-value" id="health-status-text">连接中</strong>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-label">服务文档</span>
+                <strong class="metric-value" id="health-docs-count">--</strong>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-label">知识条目</span>
+                <strong class="metric-value" id="health-sections-count">--</strong>
+              </div>
+            </div>
+
+            <!-- 四个核心业务服务入口（统一引导问答） -->
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">还款服务</h2>
+                <p class="section-desc">选择服务，查看办理指引</p>
+              </div>
+              <button type="button" class="link-btn" data-nav="library">全部指南</button>
+            </div>
+
+            <div class="service-grid">
+              <button
+                type="button"
+                class="service-card"
+                data-service-prompt="每个月几号还钱？"
+              >
+                <div class="service-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                    <path d="M2.5 10h19M7 15h4"/>
+                  </svg>
+                </div>
+                <div class="service-body">
+                  <h3 class="service-title">还款计划</h3>
+                  <p class="service-desc">查看应还金额与还款日</p>
+                </div>
+                <span class="service-cta">了解详情 &rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                class="service-card"
+                data-service-prompt="提前还款要手续费吗？"
+              >
+                <div class="service-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 1.7 2.6 4.5 3.3 4.5 1.6 4.5 3.4-2 3.3-4.5 3.3-4.5-1.4-4.5-3.3"/>
+                  </svg>
+                </div>
+                <div class="service-body">
+                  <h3 class="service-title">提前还款</h3>
+                  <p class="service-desc">了解费用及试算流程</p>
+                </div>
+                <span class="service-cta">了解详情 &rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                class="service-card"
+                data-service-prompt="卡上钱少了但账单没变怎么办？"
+              >
+                <div class="service-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 20h18M5 20V10l7-6 7 6v10"/>
+                    <path d="M9.5 20v-5.5h5V20"/>
+                  </svg>
+                </div>
+                <div class="service-body">
+                  <h3 class="service-title">扣款查询</h3>
+                  <p class="service-desc">核对扣款状态与异常</p>
+                </div>
+                <span class="service-cta">了解详情 &rarr;</span>
+              </button>
+
+              <button
+                type="button"
+                class="service-card"
+                data-service-prompt="贷款还完在哪里开证明？"
+              >
+                <div class="service-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l7 3v5.5c0 4.6-3 8.5-7 9.5-4-1-7-4.9-7-9.5V6l7-3Z"/>
+                    <path d="M9.2 12.2l1.9 1.9 3.8-4"/>
+                  </svg>
+                </div>
+                <div class="service-body">
+                  <h3 class="service-title">结清证明</h3>
+                  <p class="service-desc">了解开具与下载方式</p>
+                </div>
+                <span class="service-cta">了解详情 &rarr;</span>
+              </button>
+            </div>
+
+            <!-- 热门常见问题 -->
+            <div class="home-panel">
+              <div class="panel-header">
+                <h3 class="panel-title">大家都在问</h3>
+                <span class="panel-note">点击即可发起问答</span>
+              </div>
+              <div class="topic-chips">
+                <button type="button" class="chip-btn" data-ask-prompt="换银行卡后这期从哪张卡扣？">换银行卡后这期从哪张卡扣？</button>
+                <button type="button" class="chip-btn" data-ask-prompt="最近收入下降还不上怎么办？">最近收入下降还不上怎么办？</button>
+                <button type="button" class="chip-btn" data-ask-prompt="提前还款要手续费吗？">提前还款要手续费吗？</button>
+                <button type="button" class="chip-btn" data-ask-prompt="有额度就一定能借到吗？">有额度就一定能借到吗？</button>
+                <button type="button" class="chip-btn" data-ask-prompt="2026年11月底广义货币M2是多少？">2026年11月底广义货币M2是多少？</button>
+              </div>
+            </div>
+
+            <!-- 服务边界与样例条款声明 -->
+            <div class="notice-banner" role="note">
+              <div class="notice-icon" aria-hidden="true">i</div>
+              <div class="notice-copy">
+                <strong>服务说明</strong>
+                <p>清禾银行为虚构品牌。消费贷规则仅作业务样例，统计数据来自公开月报。此处不办理交易，不接入个人账单或人工坐席。请勿输入真实账号、密码和验证码。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 2：智能客服对话 -->
+        <section id="view-chat" class="view view-chat" aria-label="智能客服对话">
+          <div class="chat-shell">
+            <div class="chat-topbar">
+              <div class="chat-topbar-info">
+                <h2 class="chat-title">清禾智能客服</h2>
+                <p class="chat-subtitle">消费贷业务咨询 · 请勿提供个人敏感信息</p>
+              </div>
+              <div class="chat-topbar-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-chat">清空当前会话</button>
+              </div>
+            </div>
+
+            <div class="chat-scroll" id="chat-scroll">
+              <div class="chat-welcome" id="chat-welcome">
+                <div class="welcome-seal" aria-hidden="true">禾</div>
+                <h3>您好，欢迎使用清禾银行智能客户服务</h3>
+                <p>可以咨询还款安排、费用或扣款异常，也可以查阅金融统计数据。</p>
+                <div class="welcome-prompts">
+                  <button type="button" class="prompt-card" data-ask-prompt="每个月几号还钱？">
+                    <span class="prompt-tag">计划</span>
+                    <span class="prompt-text">每个月几号还钱？</span>
+                  </button>
+                  <button type="button" class="prompt-card" data-ask-prompt="提前还款要手续费吗？">
+                    <span class="prompt-tag">试算</span>
+                    <span class="prompt-text">提前还款要手续费吗？</span>
+                  </button>
+                  <button type="button" class="prompt-card" data-ask-prompt="卡上钱少了但账单没变怎么办？">
+                    <span class="prompt-tag">扣款</span>
+                    <span class="prompt-text">卡上钱少了但账单没变怎么办？</span>
+                  </button>
+                  <button type="button" class="prompt-card" data-ask-prompt="贷款还完在哪里开证明？">
+                    <span class="prompt-tag">结清</span>
+                    <span class="prompt-text">贷款还完在哪里开证明？</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+            </div>
+
+            <div class="chat-composer-wrap">
+              <div class="chat-error" id="chat-error" role="alert" hidden></div>
+              <form id="chat-form" class="chat-composer" novalidate>
+                <label class="sr-only" for="chat-input">请输入咨询问题</label>
+                <textarea
+                  id="chat-input"
+                  rows="1"
+                  maxlength="300"
+                  placeholder="输入问题，按回车发送"
+                ></textarea>
+                <div class="chat-composer-bar">
+                  <span class="char-counter" id="chat-char-count">0 / 300</span>
+                  <div class="composer-right">
+                    <span class="composer-note">仅供咨询，请勿发送隐私信息</span>
+                    <button type="submit" class="btn btn-primary btn-sm" id="chat-submit-btn">发送</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 3：知识库 -->
+        <section id="view-library" class="view" aria-label="服务指南">
+          <div class="container">
+            <div class="page-head">
+              <div>
+                <h2 class="page-title">服务指南</h2>
+                <p class="page-desc">查看消费贷业务样例与金融统计月报，点击章节可直接咨询</p>
+              </div>
+              <span class="count-pill" id="library-count-badge">加载中...</span>
+            </div>
+
+            <div class="library-toolbar">
+              <div class="search-field">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input
+                  type="search"
+                  id="library-search"
+                  placeholder="搜索文档名称、条款章节或关键词..."
+                  autocomplete="off"
+                >
+                <button type="button" class="search-clear" id="library-search-clear" aria-label="清除搜索" hidden>&times;</button>
+              </div>
+            </div>
+
+            <div class="library-layout">
+              <aside class="library-docs" aria-label="文档目录">
+                <div class="library-docs-title">制度文档目录</div>
+                <div class="doc-list" id="library-doc-list"></div>
+              </aside>
+              <div class="library-content" id="library-sections-container">
+                <div class="state-box">正在加载服务指南...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 4：个人中心与历史记录 -->
+        <section id="view-profile" class="view" aria-label="个人中心">
+          <div class="container container-narrow">
+            <!-- 未登录：登录与注册 -->
+            <div id="profile-guest-view" class="auth-card">
+              <div class="auth-header">
+                <span class="auth-badge">清禾客户账户</span>
+                <h2 class="auth-title">登录或注册个人账户</h2>
+                <p class="auth-desc">登录后保留最近 100 条咨询记录和引用，随时可以清空。</p>
+              </div>
+
+              <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab is-active" id="auth-tab-login" role="tab" aria-selected="true" data-auth-mode="login">账号登录</button>
+                <button type="button" class="auth-tab" id="auth-tab-register" role="tab" aria-selected="false" data-auth-mode="register">新用户注册</button>
+              </div>
+
+              <form id="auth-form" class="auth-form" novalidate>
+                <div class="form-group">
+                  <label for="auth-username">用户名</label>
+                  <input
+                    id="auth-username"
+                    name="username"
+                    type="text"
+                    minlength="3"
+                    maxlength="24"
+                    autocomplete="username"
+                    placeholder="3-24 位英文字母、数字或下划线"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="auth-password">密码</label>
+                  <input
+                    id="auth-password"
+                    name="password"
+                    type="password"
+                    minlength="8"
+                    maxlength="72"
+                    autocomplete="current-password"
+                    placeholder="8-72 位字符"
+                    required
+                  >
+                </div>
+
+                <p class="form-hint" id="auth-hint">此账号仅用于本机咨询记录，请使用独立密码。</p>
+                <div class="form-error" id="auth-error" role="alert" hidden></div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">立即登录</button>
+              </form>
+
+              <div class="auth-footnote">
+                本账户仅用于保存个人智能问答记录，不关联真实银行资金账户或交易权限。
+              </div>
+            </div>
+
+            <!-- 已登录：个人信息与历史记录 -->
+            <div id="profile-user-view" hidden>
+              <div class="profile-hero">
+                <div class="profile-identity">
+                  <div class="profile-avatar" id="profile-avatar" aria-hidden="true">U</div>
+                  <div class="profile-meta">
+                    <div class="profile-name-row">
+                      <h2 class="profile-username" id="profile-username"></h2>
+                      <span class="profile-status-tag">已登录</span>
+                    </div>
+                    <p class="profile-sub">咨询记录仅对本人可见，基于样例条款提供问答留存</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-logout">退出登录</button>
+              </div>
+
+              <div class="history-panel">
+                <div class="history-toolbar">
+                  <div class="history-title-group">
+                    <h3 class="history-title">我的咨询历史</h3>
+                    <span class="count-pill" id="history-count">0 条记录</span>
+                  </div>
+                  <div class="history-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-history">刷新</button>
+                    <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-clear-history">清空全部</button>
+                  </div>
+                </div>
+
+                <div id="history-list" class="history-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 移动端底部导航栏 -->
+      <nav class="bottom-nav" aria-label="移动端底部导航">
+        <button type="button" class="bottom-nav-item is-active" data-nav="home" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.8V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.8"/>
+          </svg>
+          <span>首页</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-nav="chat">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.3A8.5 8.5 0 1 1 21 11.5Z"/>
+            <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+          </svg>
+          <span>客服</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-nav="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+            <path d="M8 7h8M8 11h6"/>
+          </svg>
+          <span>知识库</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-nav="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/>
+          </svg>
+          <span>我的</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 引用来源详情弹窗 / 底部抽屉 -->
+  <div class="modal" id="source-modal" role="dialog" aria-modal="true" aria-labelledby="source-modal-title" hidden>
+    <div class="modal-backdrop" id="source-modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">资料原文</span>
+          <h3 class="modal-title" id="source-modal-title"></h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="source-modal-close" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="source-section-tag" id="source-modal-section"></div>
+        <div class="source-full-text" id="source-modal-text"></div>
+        <p class="source-modal-note">业务规则为虚构样例，统计数据来自公开月报。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="source-modal-goto-lib">在知识库中查看</button>
+        <button type="button" class="btn btn-primary btn-sm" id="source-modal-ok">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认弹窗 -->
+  <div class="modal modal-center" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-backdrop" id="confirm-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="confirm-modal-title">确认操作</h3>
+      <p class="modal-desc" id="confirm-modal-desc"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="confirm-modal-cancel">取消</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirm-modal-ok">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

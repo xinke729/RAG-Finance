@@ -1,7 +1,7 @@
 import os
 import uuid
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -71,6 +71,8 @@ def list_documents(
 async def upload_document(
     kb_id: str,
     file: UploadFile = File(...),
+    doc_type: str = Form(""),
+    effective_date: str = Form(""),
     db: Session = Depends(get_db),
     _: CurrentUser = Depends(get_current_user),
 ):
@@ -96,6 +98,8 @@ async def upload_document(
         file_type=ext.lstrip("."),
         file_path=path,
         size=len(content),
+        doc_type=doc_type,
+        effective_date=effective_date,
         status="pending",
     )
     db.add(doc)

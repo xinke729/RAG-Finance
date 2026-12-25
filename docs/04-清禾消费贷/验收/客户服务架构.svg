@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1010" viewBox="0 0 1440 1010">
+<defs>
+<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#173540;font-size:22px} .h{font-size:29px;fill:#126058;font-weight:600} .sub{fill:#657879;font-size:20px} .box{fill:white;stroke:#d3dfdb;stroke-width:2;rx:16} .ln{fill:none;stroke:#20766b;stroke-width:3;marker-end:url(#a)}</style>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="#20766b"/></marker></defs>
+<rect width="1440" height="1010" fill="#f3f6f2"/>
+<text x="60" y="75" style="font-size:42px;font-weight:700">清禾银行　/　消费贷客户服务架构</text>
+<text x="60" y="122" class="sub">本机 127.0.0.1:8765　 ·　独立客户服务　 ·　原 RAGFlow 管理端单独运行</text>
+<g transform="translate(60 166)"><rect class="box" width="370" height="145"/><text class="h" x="22" y="44">手机与桌面网页</text><text x="22" y="86">还款服务 · 客服 · 服务指南</text><text x="22" y="118" class="sub">游客可咨询，登录后保存历史</text></g>
+<path class="ln" d="M430 239H536"/>
+<g transform="translate(540 166)"><rect class="box" width="370" height="145"/><text class="h" x="22" y="44">FastAPI 客户接口</text><text x="22" y="86">同源校验 · 请求长度限制</text><text x="22" y="118" class="sub">/api/ask　·　/api/library</text></g>
+<path class="ln" d="M910 239H1006"/>
+<g transform="translate(1010 166)"><rect class="box" width="370" height="145"/><text class="h" x="22" y="44">账号与历史</text><text x="22" y="86">scrypt · 会话 Cookie · SQLite</text><text x="22" y="118" class="sub">按用户 ID 隔离，保留最近 100 条</text></g>
+<path class="ln" d="M725 311V366"/>
+<g transform="translate(540 370)"><rect class="box" width="370" height="132"/><text class="h" x="22" y="44">问题判断</text><text x="22" y="83">消费贷规则 / 全国月报</text><text x="22" y="111" class="sub">解析月份、指标、同义词</text></g>
+<path class="ln" d="M910 436H1006"/>
+<g transform="translate(1010 370)"><rect class="box" width="370" height="132"/><text class="h" x="22" y="44">边界与拒答</text><text x="22" y="83">个人数据 · 交易请求 · 越权</text><text x="22" y="111" class="sub">提示服务范围，不提供账户结果</text></g>
+<g transform="translate(60 370)"><rect class="box" width="370" height="132"/><text class="h" x="22" y="44">公开知识库</text><text x="22" y="83">12 份 Markdown · 70 个章节</text><text x="22" y="111" class="sub">完整问答对和统计段落保留原文</text></g>
+<path class="ln" d="M245 502V575"/><path class="ln" d="M725 502V540H395V575"/><path class="ln" d="M725 502V575"/>
+<g transform="translate(60 580)"><rect class="box" width="370" height="140"/><text class="h" x="22" y="44">并行 A · 语义匹配</text><text x="22" y="86">BGE-small-zh · ONNX 量化</text><text x="22" y="116" class="sub">标题、正文与口语问法向量</text></g>
+<g transform="translate(540 580)"><rect class="box" width="370" height="140"/><text class="h" x="22" y="44">并行 B · 关键词匹配</text><text x="22" y="86">中文双字切分 · 业务限定词</text><text x="22" y="116" class="sub">过滤日期、业务范围和指标</text></g>
+<path class="ln" d="M245 720V842H536"/><path class="ln" d="M725 720V767"/>
+<g transform="translate(540 772)"><rect class="box" width="370" height="148"/><text class="h" x="22" y="44">加权排序与阈值判断</text><text x="22" y="86">保留前五，选取首条依据</text><text x="22" y="118" class="sub">证据弱则拒答，跨月返回同一指标</text></g>
+<path class="ln" d="M910 842H1006"/>
+<g transform="translate(1010 772)"><rect width="370" height="148" rx="16" fill="#10594e"/><text x="22" y="44" style="font-size:29px;fill:white">原文摘录与引用</text><text x="22" y="86" style="fill:white">SSE 分段返回 · 支持停止</text><text x="22" y="118" style="font-size:20px;fill:#c9e7da">依据与回答共享同一知识章节</text></g>
+<text x="60" y="971" class="sub">独立评测　/　RAGAS ID 匹配、拒答测试、跨账户隔离、浏览器回归与并发测试　·　不调用外部生成模型</text></svg>
